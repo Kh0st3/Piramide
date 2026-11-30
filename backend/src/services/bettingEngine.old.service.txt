@@ -1,0 +1,34 @@
+import { StakeCalculatorService } from "./stakeCalculator.service";
+
+export class BettingEngineService {
+
+    private stakeCalculator = new StakeCalculatorService();
+
+    public generateRecommendation(
+        accumulatedLoss: number,
+        targetProfit: number,
+        drawOdds: number
+    ) {
+
+        const stake = this.stakeCalculator.calculateStake(
+            accumulatedLoss,
+            targetProfit,
+            drawOdds
+        );
+
+        const potentialProfit = (stake * (drawOdds - 1));
+
+        return {
+
+            stake,
+          
+            drawOdds,
+          
+            accumulatedLoss,
+          
+            targetProfit,
+          
+            potentialProfit
+        };
+    }
+}
